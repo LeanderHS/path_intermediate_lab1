@@ -51,4 +51,8 @@ class Prediction:
 
     def __post_init__(self) -> None:
         """Evita probabilidades y prioridades fuera del contrato."""
-        raise NotImplementedError("TODO: completar Prediction.__post_init__")
+        if not (0 <= self.confidence <= 1):
+            raise DomainValidationError("confidence debe estar entre 0 y 1")
+        if self.priority not in {"LOW", "MEDIUM", "HIGH"}:
+            raise DomainValidationError("priority debe ser LOW, MEDIUM o HIGH")
+        #raise NotImplementedError("TODO: completar Prediction.__post_init__")
