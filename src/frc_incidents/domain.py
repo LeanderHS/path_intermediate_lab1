@@ -30,7 +30,13 @@ class Incident:
         """Comprueba las reglas que siempre deben cumplir las incidencias."""
         # ``strip`` elimina espacios: un identificador formado solo por espacios
         # también se considera vacío.
-        raise NotImplementedError("TODO: completar Incident.__post_init__")
+        if self.incident_id.strip() == "":
+            raise DomainValidationError("incident_id no puede estar vacío")
+        if self.amount_eur < 0:
+            raise DomainValidationError("amount_eur no puede ser negativo")
+        if len(self.description.strip()) < 10:
+            raise DomainValidationError("description no puede tener menos de 10 caracteres")
+        # raise NotImplementedError("TODO: completar Incident.__post_init__")
 
 
 @dataclass(frozen=True)
