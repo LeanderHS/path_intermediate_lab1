@@ -26,7 +26,12 @@ class PriorityPolicy:
         """Calcula prioridad usando solo urgencia e importe sintético."""
         # La urgencia prevalece aunque el importe sea bajo. Un importe igual o
         # superior a 10 000 también requiere atención prioritaria en el Lab.
-        raise NotImplementedError("TODO: completar PriorityPolicy.calculate")
+        if incident.urgent or incident.amount_eur >= 10_000:
+            return "HIGH"
+        if incident.amount_eur >= 1_000:
+            return "MEDIUM"
+        return "LOW"
+       # raise NotImplementedError("TODO: completar PriorityPolicy.calculate")
 
 
 class IncidentClassificationService:
