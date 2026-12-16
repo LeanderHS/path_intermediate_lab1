@@ -47,7 +47,20 @@ class IncidentClassificationService:
         """Construye una predicción trazable para una incidencia."""
         # Categoría y prioridad son dimensiones distintas: el modelo interpreta
         # el texto; la política aplica reglas operativas visibles.
-        raise NotImplementedError("TODO: completar IncidentClassificationService.classify")
+        category, confidence = self.classifier.predict(incident.description)
+        priority = self.priority_policy.calculate(incident)
+        explanation = (
+            f"Categoría sugerida {category} con confianza {confidence:.2f}; "
+            f"prioridad {priority} según urgente={incident.urgent} e importe={incident.amount_eur} EUR."
+        )
+        return Prediction(
+            incident_id=incident.incident_id,
+            category=category,
+            confidence=confidence,
+            priority=priority,
+            explanation=explanation,
+        )                                                                                  
+        #raise NotImplementedError("TODO: completar IncidentClassificationService.classify")
 
     def classify_all(self, incidents: list[Incident]) -> list[Prediction]:
         """Aplica el mismo caso de uso a todas las incidencias, en orden."""
